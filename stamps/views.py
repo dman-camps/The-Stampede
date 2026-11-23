@@ -249,7 +249,7 @@ def delete_stamp(request, pk):
     stamp_title = stamp.title
     stamp.delete()
     messages.success(request, f'"{stamp_title}" was deleted successfully.')
-    return redirect("account")
+    return redirect("home")
 
 
 #gets or creates a user's profile

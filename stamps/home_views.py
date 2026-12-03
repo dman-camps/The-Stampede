@@ -131,7 +131,7 @@ def home(request):
             'recent_events': active_stamps.order_by('-updated_at')[:5],
         })
 
-    return render(request, 'stamps/home.html', context)
+    return render(request, 'home.html', context)
 
 
 @require_safe

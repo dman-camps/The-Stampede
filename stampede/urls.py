@@ -5,7 +5,6 @@ from stamps import views, home_views
 urlpatterns = [
     path('accounts/', include('allauth.urls')),
     path('', home_views.home, name='home'),
-    path('search/', home_views.search, name='search'),
     path('profile/', views.profile, name='profile'),
     path('users/<str:username>/', views.profile, name='public_profile'),
     path('profile/edit/', views.edit_profile, name='edit_profile'),

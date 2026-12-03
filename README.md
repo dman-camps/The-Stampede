@@ -1,36 +1,133 @@
-# The Stampede — Purple Team T3 authentication
+# The Stampede — Purple Team
 
-Requires Python 3.11+; dependencies are pinned to Django 5.2.17 and django-allauth 65.20.1.
+The Stampede is a UNO student community web application where students can discover and create campus events, connect with other students, and participate in activities. Students can use the platform to find events, clubs, tutoring opportunities, and other campus connections.
 
-## Start locally (PowerShell)
+## Technologies
 
-From this folder:
+- Python 3.12+
+- Django 5.2.17
+- Django Allauth 65.20.1
+- SQLite
+- HTML and CSS
+- Git and GitHub
+
+## Start Locally (Windows PowerShell)
+
+From the project folder:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# Configure the environment variables below privately in this PowerShell session.
 .\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Set `STAMPEDE_SECRET_KEY` to a private, stable random value and retain it across restarts. Startup fails if it is missing. Set `STAMPEDE_EMAIL_HOST`, `STAMPEDE_EMAIL_PORT` (default 587), `STAMPEDE_EMAIL_USER`, `STAMPEDE_EMAIL_PASSWORD`, and `STAMPEDE_FROM_EMAIL` for your SMTP provider. TLS is enabled. Do not put values in source control or chat. This copy does not load .env files. Keep the database and secrets local. Port 8001 is suggested to avoid an existing server.
+Open the local development server at:
 
-## Authentication and scope
-
-Register with a username, @unomaha.edu email, and a separate Stampede password. Allauth sends a six-digit code through Django SMTP. Complete verification in the same browser within ten minutes. Django-allauth handles verification codes, expiration, incorrect attempts, and resend limits. Rate limiting uses a database cache. These are application limits, not a substitute for production abuse protection.
-
-Mandatory verification gates login. Stamp endpoints also check active account status and a verified UNO address matching the user's current email. Inbox ownership does **not** prove current student enrollment. Basic Create records the signed-in user as owner. Stamp details are readable by verified UNO users; there are no edit/delete routes or private account-data views.
-
-T3 belongs to Michael and Sarah. Full Stamp management belongs to T4. The Join Stamp endpoint is **only a permission demonstration**: it does not add participants or change counts; actual participation belongs to T6. Existing team models and migrations remain. No existing accounts or databases are included; migrating live accounts requires a separate review.
-
-## Checks
-
-```powershell
-.\.venv\Scripts\python.exe manage.py check
-.\.venv\Scripts\python.exe manage.py test stamps
+```text
+http://127.0.0.1:8000/
 ```
 
-Tests use Django's in-memory email backend and isolated test data, never real inboxes. For a manual SMTP check, start locally with your private email environment configured, register using an inbox you control, verify receipt of the six-digit code, confirm protected access is blocked before verification, enter the code, create a Stamp, then log out and log in again. A delivery failure leaves the account unverified; correct SMTP configuration and retry login. Production error pages are generic (DEBUG is off).
+## Start Locally (WSL / Linux)
 
-Configuration references: [allauth settings](https://docs.allauth.org/en/dev/account/configuration.html), [installation](https://docs.allauth.org/en/latest/installation/quickstart.html). The installed 65.20.1 package was used to verify exact configuration names.
+From the project folder:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Open the local development server at:
+
+```text
+http://127.0.0.1:8000/
+```
+
+## Authentication
+
+Students register using a username, a UNO email address ending in `@unomaha.edu`, and a password.
+
+Email verification is required before accessing the main application features. Django Allauth handles email verification and account authentication.
+
+Protected features require an authenticated account with a verified UNO email address. Verification confirms access to the email inbox but does not independently verify current student enrollment.
+
+## Main Features
+
+- **User Accounts:** Register, log in, log out, and verify UNO email addresses.
+- **Home Feed:** Browse upcoming Stamps created by the student community.
+- **Create Stamps:** Create campus events with titles, descriptions, dates, times, locations, categories, costs, and participant limits.
+- **Search and Filtering:** Search Stamps by keywords and filter by category, date, location, cost, and availability.
+- **Stamp Management:** View, edit, and cancel or delete Stamps according to available permissions.
+- **Participation:** Join and leave Stamps and view participation information.
+- **User Profiles:** View and edit profiles, including display names, biographies, interests, and campus locations.
+- **Following:** Follow other students and discover events from followed users.
+- **Recommendations:** Discover events based on community activity and followed users.
+- **Reporting:** Report inappropriate content where reporting functionality is available.
+
+## Database
+
+The project uses SQLite for local development. Django migrations manage database schema changes.
+
+Run migrations after pulling project updates:
+
+```bash
+python manage.py migrate
+```
+
+The database file and user accounts are not included in the repository. Each developer can create a local database by running migrations.
+
+## Checks and Tests
+
+Run Django's system check:
+
+```bash
+python manage.py check
+```
+
+Check for missing migrations:
+
+```bash
+python manage.py makemigrations --check --dry-run
+```
+
+Run the project test suite:
+
+```bash
+python manage.py test
+```
+
+The current test suite contains 29 tests covering authentication, participation, homepage behavior, and search functionality.
+
+## Project Structure
+
+```text
+The-Stampede/
+├── stampede/          # Main Django project configuration
+├── stamps/            # Main application
+│   ├── migrations/    # Database migrations
+│   ├── templates/     # HTML templates
+│   ├── static/        # CSS and static assets
+│   ├── models.py      # Database models
+│   ├── views.py       # Application views
+│   ├── home_views.py  # Homepage and feed functionality
+│   ├── forms.py       # Application forms
+│   └── tests.py       # Application tests
+├── requirements.txt   # Python dependencies
+├── manage.py          # Django management utility
+└── db.sqlite3         # Local development database
+```
+
+## Development Notes
+
+- Use a verified UNO email address to access protected features.
+- Do not commit private credentials, secret keys, or local environment files.
+- Run migrations after pulling changes that introduce new database migrations.
+- Run the test suite before committing changes.
+- Keep dependencies synchronized with `requirements.txt`.
+
+## Team
+
+Purple Team — The Stampede
